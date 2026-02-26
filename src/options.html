@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TweetCapture Options</title>
+  <link rel="stylesheet" href="./options.css" />
+</head>
+<body>
+  <main>
+    <h1>TweetCapture Settings</h1>
+    <p>Paste your Notion Internal Integration token. Optionally set a specific database ID for <strong>TweetCapture</strong>.</p>
+
+    <label for="notionToken">Notion Token</label>
+    <input id="notionToken" type="password" placeholder="secret_xxx" autocomplete="off" />
+
+    <label for="tweetCaptureDatabaseId">TweetCapture Database ID (optional)</label>
+    <input id="tweetCaptureDatabaseId" type="text" placeholder="32-char Notion database id" autocomplete="off" />
+
+    <button id="saveBtn">Save</button>
+    <p id="status" role="status"></p>
+
+    <section>
+      <h2>Requirements</h2>
+      <ul>
+        <li>Create a Notion database named <strong>TweetCapture</strong> with a title column.</li>
+        <li>Share that database with your integration.</li>
+        <li>If database ID is blank, extension auto-discovers by name.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="./options.js"></script>
+</body>
+</html>

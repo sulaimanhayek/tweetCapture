@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "TweetCapture",
+  "version": "1.0.0",
+  "description": "Capture tweets from x.com and save them to Notion page TweetCapture.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*", "https://api.notion.com/*"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TweetCapture",
+    "default_popup": "src/popup.html"
+  },
+  "options_page": "src/options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
